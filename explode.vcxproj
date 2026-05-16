@@ -149,7 +149,27 @@
     <ResourceCompile Include="explode.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="data\0.bmp" />
+    <Image Include="data\1.bmp" />
+    <Image Include="data\10.bmp" />
+    <Image Include="data\11.bmp" />
+    <Image Include="data\12.bmp" />
+    <Image Include="data\13.bmp" />
+    <Image Include="data\14.bmp" />
+    <Image Include="data\15.bmp" />
+    <Image Include="data\16.bmp" />
+    <Image Include="data\2.bmp" />
+    <Image Include="data\3.bmp" />
+    <Image Include="data\4.bmp" />
+    <Image Include="data\5.bmp" />
+    <Image Include="data\6.bmp" />
+    <Image Include="data\7.bmp" />
+    <Image Include="data\8.bmp" />
+    <Image Include="data\9.bmp" />
     <Image Include="icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="data\explosion.wav" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

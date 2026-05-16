@@ -7,27 +7,37 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <mmsystem.h>
-#include "bin.h"
 #include "resource.h"
 
-HBITMAP g_bitmaps[image_count];
+const int g_imageCount = 17;
+const int g_imageWidth = 71;
+const int g_imageHeight = 100;
+HBITMAP g_bitmaps[g_imageCount];
 HBRUSH  g_hbgBrush;
 int g_drawW, g_drawH, g_offsetX, g_offsetY;
 int g_currentStep = 0;
-const int g_frameStart = 1, g_frameEnd = image_count + 7;
+const int g_frameStart = 1, g_frameEnd = g_imageCount + 5;
 
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR pCmdLine, int nCmdShow) {
-    
-    HDC hScreenDC = GetDC(NULL);
-    for (int i = 0; i < image_count; i++) {
-        BITMAPINFOHEADER* pbmih = (BITMAPINFOHEADER*)(images + (i * image_size1) + 14);
-        void* pPixels = (void*)(images + (i * image_size1) + 14 + pbmih->biSize);
-        g_bitmaps[i] = CreateDIBitmap(hScreenDC, pbmih, CBM_INIT, pPixels, (BITMAPINFO*)pbmih, DIB_RGB_COLORS);
-    }
-    ReleaseDC(NULL, hScreenDC);
+    for (int i = 0; i < g_imageCount; i++) {
+        g_bitmaps[i] = (HBITMAP)LoadImage(
+            hInstance,
+            MAKEINTRESOURCE(IDB_BITMAP1 + i),
+            IMAGE_BITMAP,
+            0, 0,
+            LR_CREATEDIBSECTION
+        );
 
+        if (g_bitmaps[i] == NULL) {
+            wchar_t msg[128];
+            wsprintf(msg, L"Failed to load Bitmap %d!", i);
+            MessageBox(NULL, msg, L"Error", MB_OK);
+            return 0;
+        }
+    }
+    
     const int scrW = GetSystemMetrics(SM_CXSCREEN);
     const int scrH = GetSystemMetrics(SM_CYSCREEN);
     const float zoom = 1.5f;
@@ -62,7 +72,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR pCmdLine, int nCmdShow
 
     SetLayeredWindowAttributes(hwnd, RGB(63, 63, 0), 0, LWA_COLORKEY);
 
-    PlaySound((LPCWSTR)explosion_wav, NULL, SND_MEMORY | SND_ASYNC | SND_NODEFAULT);
+    PlaySound(MAKEINTRESOURCE(IDR_WAVE1), hInstance, SND_RESOURCE | SND_ASYNC | SND_NODEFAULT);
     ShowWindow(hwnd, nCmdShow);
     SetTimer(hwnd, 1, 95, NULL);
 
@@ -72,7 +82,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR pCmdLine, int nCmdShow
         DispatchMessage(&msg);
     }
 
-    for (int i = 0; i < image_count; i++) DeleteObject(g_bitmaps[i]);
+    for (int i = 0; i < g_imageCount; i++) DeleteObject(g_bitmaps[i]);
     DeleteObject(g_hbgBrush);
 
     return 0;
@@ -87,7 +97,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
             DestroyWindow(hwnd);
         }
         else {
-            InvalidateRect(hwnd, NULL, FALSE);
+            InvalidateRect(hwnd, NULL, TRUE);
         }
         return 0;
 
@@ -97,14 +107,14 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
 
         //offset
         const int curFrame = g_currentStep - g_frameStart;
-        if (0 <= curFrame and curFrame < image_count) {
+        if (0 <= curFrame and curFrame < g_imageCount) {
             HDC hBitmapDC = CreateCompatibleDC(hdc);
             HGDIOBJ hOld = SelectObject(hBitmapDC, g_bitmaps[curFrame]);
 
             SetStretchBltMode(hdc, COLORONCOLOR);
             StretchBlt(
                 hdc, g_offsetX, g_offsetY, g_drawW, g_drawH,
-                hBitmapDC, 0, 0, 32, 32,
+                hBitmapDC, 0, 0, g_imageWidth, g_imageHeight,
                 SRCCOPY
             );
 

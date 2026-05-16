@@ -36,5 +36,61 @@
     <Image Include="icon.ico">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="data\0.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\1.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\2.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\3.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\4.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\5.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\6.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\7.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\8.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\9.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\10.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\11.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\12.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\13.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\14.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\15.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="data\16.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="data\explosion.wav">
+      <Filter>Resource Files</Filter>
+    </Media>
   </ItemGroup>
 </Project>

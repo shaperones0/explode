@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="explode.vcxproj" />
+  <Project Path="explode.vcxproj" Id="838c47fb-9bcb-40fb-8475-1b7b143a7140" />
 </Solution>
